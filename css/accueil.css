@@ -1,0 +1,228 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*toute la section hero, positionnement d'image et description 
+en grid dans les requêes et en flex en petit écran*/
+
+.hero{margin: 0;}
+.banniere div {
+    margin: 0;
+    margin-bottom: 30px;
+}
+.banniere{
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+.image{
+    padding: 0;
+}
+.image img{
+    margin: auto;
+    width: 0;
+}
+.description{
+    max-height: fit-content;
+    color: var(--color-black);
+    background-color: var(--transparent2);
+    text-align: center;
+    font-size: 1rem;
+    padding: 50px 30px;
+}
+.description h2{
+    font-weight: bold; 
+    margin-bottom: 20px;
+}
+.description span{
+    font-weight: bold;
+    font-size: 2rem;
+    color: var(--couleur-terracotta);
+    font-family: 'dancing script', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI'; 
+}
+
+/*section a-la-une et ses différents item*/
+.a-la-une{
+    padding-bottom: 5px;
+}
+.bang1{
+    margin: 0;
+    background: linear-gradient(to right, var(--couleur-gris-coquille), var(--couleur-gris-coquille), var(--couleur-bleu1));
+}
+.bang1 h1{
+    text-align: center;
+    padding: 5px;
+    font-size: 2rem;
+    font-family: 'dancing script', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI'; 
+    border-top: 5px solid var(--color-white);
+    border-bottom: 5px solid var(--color-white);
+}
+.conteneur{
+    margin: 10px;
+}
+.item1, .item2{
+     background-color: var(--couleur-beige2); 
+    padding: 20px;
+    
+}
+.item-image img{
+    width: 100%;
+    margin: auto;
+}
+.item-text{
+    text-align: justify;
+    margin: 0; 
+}
+.item-text h2{
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    
+}
+.item-text h2:hover{
+    position: relative;
+    right: 20px;
+    color: var(--couleur-bleu1);
+}
+/*section des citations*/
+.citation{
+    padding: 10px;
+}
+.citation .cit{
+    border: 1px solid black;
+    background-image: url('../images/beige-page-aes.jfif');
+    background-size: cover;
+    color: var(--color-black);
+    font-family: 'catamaran', system-ui, -apple-system, 'BlinkMacSystemFont', 'Segoe UI';
+    font-size: 1.5rem;
+    font-style: italic;
+    text-align: center;
+    margin: 5px;
+    padding-top: 5px;
+}
+.cit .autor{
+    font-weight: bold;
+    text-align: end;
+    margin-right: 5px;
+    font-size: 1.5rem;
+}
+
+
+
+
+
+@media screen and (min-width:768px) and (max-width:1199px){
+    .contenu-principal{
+        width: 90vw;
+    }
+    .banniere{
+        display: grid;
+        justify-content: center;
+        grid-template-columns: 90px 100px 350px 250px 90px;
+        grid-template-rows: 150px 200px 250px;
+    }
+    .image{
+        padding: 0;
+        grid-area: 1/3/3/5;   
+    }
+    .image img{
+        margin: auto;
+        width: 100%;
+        height: 350px;
+        
+    }
+    .description{
+        grid-area: 2/2/4/4;
+        background-color: var(--transparent1);
+        color: var(--color-white);
+        margin: 5px;
+    }
+
+    .conteneur{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    .q-conteneur1, .q-conteneur2{
+        display: flex;
+        justify-content: center;
+        flex-wrap: nowrap;
+        max-width: calc(90vw - 15px);  /*utilisation de calc*/
+        padding: 10px;
+    }
+    
+     .item1, .item2{  
+        width: 45vw;
+        background-image: url('../images/beige-page-aes.jfif');
+        background-size: cover;
+    } 
+    .item1{
+        border-right: 2px solid var(--color-white);
+    }
+    .item-image{
+       display: flex;
+       justify-content: center; 
+
+    }
+    .item-image img{
+        width: 30vw;
+        height: 21vw;
+        margin: 2px;
+    }
+
+    .citation{
+        display: flex;
+        justify-content: center;
+    }
+    .citation .cit{
+        width: 45vw;
+        
+    }
+
+}
+
+@media screen and (min-width:1200px){
+    .contenu-principal{
+        width: 70vw;
+    }
+    .banniere{
+        display: grid;
+        justify-content: center;
+        grid-template-columns: 90px 100px 400px 400px 90px;
+        grid-template-rows: 250px 200px 250px;
+        
+    }
+    .image{
+        padding: 0;
+        grid-area: 1/3/3/5;   
+    }
+    .image img{
+        margin: auto;
+        width: 100%;
+    }
+    .description{
+        grid-area: 2/2/4/4;
+        background-color: var(--transparent1);
+        color: var(--color-white);
+    }
+
+    
+    /* .conteneur{
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    } */
+
+    .citation{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap-reverse;
+    }
+    .citation .cit{
+        width: 70vw;
+    }
+}
